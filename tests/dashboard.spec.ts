@@ -5,11 +5,11 @@ test("dashboard shows user name", async ({ context, page }) => {
     const ctx = await auth.$context
     const testUtils = ctx.test
 
-    const userName = "E2E User 012"
+    const userName = "E2E User 013"
 
     // Create and save user
     const user = testUtils.createUser({
-        email: "e2e012@example.com",
+        email: "e2e013@example.com",
         name: userName
     })
     await testUtils.saveUser(user)
