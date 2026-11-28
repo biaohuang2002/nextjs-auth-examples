@@ -57,7 +57,7 @@ jobs:
         GITHUB_CLIENT_ID: "Ov23liaN5zJjlOaGxulK"
         GITHUB_CLIENT_SECRET: "6b16a256070c93e7223afa43580b2038c71ccd31"
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       if: ${{ !cancelled() }}
       with:
         name: playwright-report

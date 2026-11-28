@@ -24,7 +24,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 Better Auth can be easily integrated with Next.js. Before you start, make sure you have a Better Auth instance configured. If you haven't done that yet, check out the installation.
 
 ## Create Database Tables
-
+PostgreSQL database
 ```bash
 npx auth@latest generate
 npx auth@latest migrate
