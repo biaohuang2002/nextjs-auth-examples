@@ -22,7 +22,7 @@ test("dashboard shows user name", async ({ context, page }) => {
     await context.addCookies(cookies)
 
     // Navigate to protected page
-    await page.goto("/dashboard")
+    await page.goto("http://localhost:3000/dashboard")
 
     // Assert user name is visible
     // await expect(page.getByText(userName)).toBeVisible()
