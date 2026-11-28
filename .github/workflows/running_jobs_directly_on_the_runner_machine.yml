@@ -15,9 +15,9 @@ jobs:
         image: postgres
         # Provide the password for postgres
         env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_USER: postgres
-          POSTGRES_DB: nextjs-auth-postgres
+          POSTGRES_PASSWORD: "postgres"
+          POSTGRES_USER: "postgres"
+          POSTGRES_DB: "nextjs-auth-postgres"
 
         # Set health checks to wait until postgres has started
         options: >-
@@ -49,14 +49,14 @@ jobs:
       run: npx playwright test
       # Environment variables used by the `client.js` script to create a new PostgreSQL table.
       env:
-        # The hostname used to communicate with the PostgreSQL service container
-        POSTGRES_HOST: localhost
-        # The default PostgreSQL port
-        POSTGRES_PORT: 5432
-        BETTER_AUTH_SECRET: 1GIUfdcI930tkLS7PLVHFu4QBNPhg2fD
-        BETTER_AUTH_URL: http://localhost:3000 # Base URL of your app
-        GITHUB_CLIENT_ID: Ov23liaN5zJjlOaGxulK
-        GITHUB_CLIENT_SECRET: 6b16a256070c93e7223afa43580b2038c71ccd31
+        POSTGRES_USER: "postgres"
+        POSTGRES_HOST: "localhost"
+        POSTGRES_PASSWORD: "postgres"
+        POSTGRES_DATABASE: "nextjs-auth-postgres"
+        BETTER_AUTH_SECRET: "1GIUfdcI930tkLS7PLVHFu4QBNPhg2fD"
+        BETTER_AUTH_URL: "http://localhost:3000" # Base URL of your app
+        GITHUB_CLIENT_ID: "Ov23liaN5zJjlOaGxulK"
+        GITHUB_CLIENT_SECRET: "6b16a256070c93e7223afa43580b2038c71ccd31"
 
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
