@@ -34,7 +34,7 @@ jobs:
     - name: Install dependencies
       run: npm install
     - name: Run migrations
-      run: npx auth@latest migrate --yes
+      run: npx auth@latest init && npx auth@latest migrate --yes
       env:
         POSTGRES_HOST: postgres
         # The default PostgreSQL port
