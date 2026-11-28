@@ -9,7 +9,7 @@ export default defineConfig({
       'auth.test.ts',
       '**/node_modules/**',
       '**/.git/**',
-      '**/tests/**'
+      '**/e2e/**'
     ],
     setupFiles: ["./setupFile.ts"],
   },
