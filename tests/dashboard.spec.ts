@@ -10,6 +10,7 @@ test("dashboard shows user name", async ({ context, page }) => {
     // Create and save user
     const user = testUtils.createUser({
         email: "e2e018@example.com",
+        password: "Free_2004$",
         name: userName
     })
     await testUtils.saveUser(user)
