@@ -38,3 +38,17 @@ If you attempt to sign in using the email address of GitHub App or an OAuth App,
   revalidatePath(callbackURL);
   redirect(callbackURL)
 ```
+
+## Unit Test
+vitest
+
+## E2E Test
+playwright
+
+## Github actions
+
+## Docker Container
+```bash
+docker compose up --build
+docker compose down
+```
