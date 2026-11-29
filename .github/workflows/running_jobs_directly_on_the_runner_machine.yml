@@ -42,20 +42,11 @@ jobs:
         database_url: postgres://postgres:postgres@localhost:5432/nextjs-auth-postgres
         backup_file: nextjs-auth-postgres.sql
     - name: Install dependencies Build and Unit test
-      run: npm ci && npm run build && npm run test
+      run: npm ci && npm run build && npm run test && mkdir standalone && cp -R ./.next/standalone ./ && cp -R ./public ./standalone/public && cp -R ./.next/static ./standalone/.next/static
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       run: npx playwright test
-#      env:
-#        POSTGRES_USER: "postgres"
-#        POSTGRES_HOST: "localhost"
-#        POSTGRES_PASSWORD: "postgres"
-#        POSTGRES_DATABASE: "nextjs-auth-postgres"
-#        BETTER_AUTH_SECRET: "1GIUfdcI930tkLS7PLVHFu4QBNPhg2fD"
-#        BETTER_AUTH_URL: "http://localhost:3000" # Base URL of your app
-#        GITHUB_CLIENT_ID: "Ov23liaN5zJjlOaGxulK"
-#        GITHUB_CLIENT_SECRET: "6b16a256070c93e7223afa43580b2038c71ccd31"
 
     - uses: actions/upload-artifact@v7
       if: ${{ !cancelled() }}
