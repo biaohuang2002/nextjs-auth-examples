@@ -42,7 +42,7 @@ jobs:
         database_url: postgres://postgres:postgres@localhost:5432/nextjs-auth-postgres
         backup_file: nextjs-auth-postgres.sql
     - name: Install dependencies Build and Unit test
-      run: npm ci && npm run build && npm run test && mkdir standalone && cp -R ./.next/standalone ./ && cp -R ./public ./standalone/public && cp -R ./.next/static ./standalone/.next/static
+      run: npm ci && npm run build && npm run test && npm run standalone:build
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests

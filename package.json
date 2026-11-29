@@ -1,13 +1,15 @@
 {
   "name": "nextjs-auth-examples",
-  "version": "0.1.36",
+  "version": "0.1.37",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest"
+    "test": "vitest",
+    "standalone:build" : "mkdir standalone && cp -R ./.next/standalone ./ && cp -R ./public ./standalone/public && cp -R ./.next/static ./standalone/.next/static",
+    "standalone:server": "node standalone/server.js"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
