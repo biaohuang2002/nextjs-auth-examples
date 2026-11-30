@@ -90,8 +90,8 @@ export type InvoiceForm = {
 };
 
 export const signInSchema = z.object({
-	email: z.email("Please enter a valid email address."),
-	password: z.string().min(1, "Password is required.")
+  email: z.email("Please enter a valid email address."),
+  password: z.string().min(1, "Password is required.")
 });
 
 export type SignInState = {
@@ -114,15 +114,16 @@ export const signUpSchema = z.object({
     .regex(/[a-zA-Z]/, { error: 'Contain at least one letter.' })
     .regex(/[0-9]/, { error: 'Contain at least one number.' })
     .regex(/[^a-zA-Z0-9]/, {
-      error: 'Contain at least one special character.',}).trim(),
+      error: 'Contain at least one special character.',
+    }).trim(),
   passwordConfirmation: z.string().min(1, "Please confirm your password.")
 })
-.refine((data) => data.password === data.passwordConfirmation, {
-  message: "Passwords do not match.",
-  path: ["passwordConfirmation"],
-});
+  .refine((data) => data.password === data.passwordConfirmation, {
+    message: "Passwords do not match.",
+    path: ["passwordConfirmation"],
+  });
 
-export type SignUpFormState =
+export type SignUpState =
   | {
       errors?: {
         name?: string[];
