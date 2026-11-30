@@ -1,7 +1,7 @@
-import {betterAuth} from "better-auth";
-import {Pool} from "pg";
-import {twoFactor} from "better-auth/plugins"
-import {nextCookies} from "better-auth/next-js";
+import { betterAuth } from "better-auth";
+import { Pool } from "pg";
+import { twoFactor } from "better-auth/plugins"
+import { nextCookies } from "better-auth/next-js";
 
 export const auth = betterAuth({
   database: new Pool({
